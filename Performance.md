@@ -53,4 +53,4 @@ Swift libraries are compared with the raw C SQLite API, used without any error c
 
 - **Insert records** (high-level)
     
-    This tests uses the persistence method provided by GRDB.
+    This tests uses the persistence method provided by GRDB's Record class.
