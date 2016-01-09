@@ -8,13 +8,13 @@ All tests use the default settings of each library. For each library, we test bo
 
 Swift libraries are compared with the raw C SQLite API, used without any error checking.
 
-| Task | Raw SQLite | FMDB | GRDB | SQLite.swift |
-|:---- | ----------:| ----:| ----:| ------------:|
-| Fetch values by column index | *0.05* | **0.07** | 0.09 | 0.58 |
-| Fetch values by column name | *0.05* | 1.30 | **0.48** | 1.49 |
-| Fetch records | *0.09* | 0.98 | **0.65** | 1.50 |
-| Insert values by column index | *0.02* | 0.30 | **0.08** | 0.21 |
-| Insert values by column name | *0.02* | 0.90 | **0.25** | 1.23 |
+| Task                          | Raw SQLite |     FMDB |      GRDB| SQLite.swift |
+|:----------------------------- | ----------:| --------:| --------:| ------------:|
+| Fetch values by column index  |     *0.05* | **0.07** | 0.09     |         0.58 |
+| Fetch values by column name   |     *0.05* |     1.30 | **0.48** |         1.49 |
+| Fetch records                 |     *0.09* |     0.98 | **0.65** |         1.50 |
+| Insert values by column index |     *0.02* |     0.30 | **0.08** |         0.21 |
+| Insert values by column name  |     *0.02* |     0.90 | **0.25** |         1.23 |
 
 - **Fetch values by column index**
     
