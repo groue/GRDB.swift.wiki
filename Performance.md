@@ -28,7 +28,7 @@ Those were made on a MacBook Air, by running the GRDBOSXPerformanceTests scheme 
     
     This test turns 10000 rows of 10 ints into an array of record objects.
     
-    It builds records from FMDB's `-[FMResultSet resultDictionary:]`, GRDB's native Record class, and a custom record initializer based on the values returned by the high-level query builder of SQLite.swift.
+    It builds records from FMDB's `-[FMResultSet resultDictionary:]`, GRDB's built-in Record class, and the values returned by the high-level query builder of SQLite.swift.
 
 - **Insert values by column index**
     
