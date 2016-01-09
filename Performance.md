@@ -15,19 +15,29 @@ Those were made on a MacBook Air, by running the GRDBOSXPerformanceTests scheme 
 - Fetch values by column index
     
     This test fetches 10000 rows of 10 ints and extracts each int given its position in the row.
+    
+    It uses FMDB's `-[FMResultSet longForColumnIndex:]`, GRDB's `Row.value(atIndex:)`, and the low-level SQL API SQLite.swift.
 
 - Fetch values by column name
 
     This test fetches 10000 rows of 10 ints and extracts each int given its column name.
+    
+    It uses FMDB's `-[FMResultSet longForColumn:]`, GRDB's `Row.value(named:)`, and the high-level query builder of SQLite.swift.
 
 - Fetch records
     
     This test turns 10000 rows of 10 ints into an array of record objects.
+    
+    It builds records from FMDB's `-[FMResultSet resultDictionary:]`, GRDB's native Record class, and a custom record initializer based on the values returned by the high-level query builder of SQLite.swift.
 
 - Insert values by column index
     
     This test inserts 10000 rows of 10 ints, by setting prepared statement arguments given their position.
+    
+    It uses FMDB's `-[FMDatabase executeUpdate:withArgumentsInArray:]`, GRDB's `Database.execute(_:arguments:Array)`, and the low-level SQL API SQLite.swift.
 
 - Insert values by column name
 
     This test inserts 10000 rows of 10 ints, by setting prepared statement arguments given their argument name.
+    
+    It uses FMDB's `-[FMDatabase executeUpdate:withParameterDictionary:]`, GRDB's `Database.execute(_:arguments:Dictionary)`, and the high-level query builder of SQLite.swift.
