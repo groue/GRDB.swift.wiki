@@ -1,6 +1,6 @@
 # GRDB Performance
 
-Below are performance benchmarks that compare GRDB with [FMDB](https://github.com/ccgus/fmdb), [SQLite.swift](https://github.com/stephencelis/SQLite.swift), and the raw use of SQLite from Swift.
+Below are performance benchmarks that compare GRDB with [FMDB](https://github.com/ccgus/fmdb), [SQLite.swift](https://github.com/stephencelis/SQLite.swift), and the raw use of the C SQLite API from Swift.
 
 Those were made on a MacBook Air, by running the GRDBOSXPerformanceTests scheme of the GRDB.xcworkspace. You can run those tests yourself.
 
