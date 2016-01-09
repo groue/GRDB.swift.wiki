@@ -5,7 +5,7 @@ Below are performance benchmarks that compare GRDB with [FMDB](https://github.co
 Those were made on a MacBook Air, by running the GRDBOSXPerformanceTests scheme of the GRDB.xcworkspace. You can run those tests yourself.
 
 | Task | Raw SQLite | FMDB | GRDB | SQLite.swift |
-|:---- | ----:| ----:| ------------:|
+|:---- | ----------:| ----:| ----:| ------------:|
 | Fetch values by column index | *0.05* | **0.07** | 0.09 | 0.56 |
 | Fetch values by column name | *0.05* | 1.30 | **0.48** | 1.48 |
 | Fetch records | *0.08* | 1.03 | **0.64** | 1.51 |
