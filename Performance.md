@@ -51,6 +51,6 @@ Swift libraries are compared with the raw C SQLite API, used without any error c
     
     The raw SQLite C API can't really be tested for this task.
 
-- **Insert records**
+- **Insert records** (high-level)
     
     This tests uses the persistence method provided by GRDB.
