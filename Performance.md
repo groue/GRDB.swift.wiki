@@ -10,12 +10,12 @@ Swift libraries are compared with the raw C SQLite API, used as efficiently as p
 
 | Task                          | Raw SQLite |     FMDB |      GRDB| SQLite.swift |
 |:----------------------------- | ----------:| --------:| --------:| ------------:|
-| Fetch values by column index  |     *0.05* | **0.07** |     0.09 |         0.58 |
+| Fetch values by column index  |     *0.05* | **0.07** |     0.09 |         0.54 |
 | Fetch values by column name   |          ¹ |     1.30 | **0.48** |         1.49 |
-| Fetch records                 |     *0.08* |     1.10 | **0.62** |         1.54 |
-| Insert values by column index |     *0.03* |     0.58 | **0.15** |         0.40 |
-| Insert values by column name  |          ¹ |     1.73 | **0.48** |         2.38 |
-| Insert records                |          ¹ |        ¹ |     1.11 |            ¹ |
+| Fetch records                 |     *0.08* |     0.97 | **0.62** |         1.53 |
+| Insert values by column index |     *0.03* |     0.58 | **0.14** |         0.40 |
+| Insert values by column name  |          ¹ |     1.70 | **0.45** |         2.31 |
+| Insert records                |          ¹ |        ¹ |     0.40 |            ¹ |
 
 ¹ not applicable
 
