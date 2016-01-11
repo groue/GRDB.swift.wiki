@@ -35,7 +35,7 @@ Swift libraries are compared with the raw C SQLite API, used as efficiently as p
     
     This test fetches an array of 100000 record objects initiated from rows of 10 ints.
     
-    It builds records from FMDB's `-[FMResultSet resultDictionary:]`, GRDB's built-in Record class, and the values returned by the high-level query builder of SQLite.swift.
+    It builds records from FMDB's `-[FMResultSet resultDictionary:]`, GRDB's built-in [Record](https://github.com/groue/GRDB.swift#record) class, and the values returned by the high-level query builder of SQLite.swift.
 
 - **Insert values by column index** (low-level, [source](https://github.com/groue/GRDB.swift/blob/master/GRDB%20Tests/Performance/InsertPositionalValuesTests.swift))
     
@@ -51,4 +51,4 @@ Swift libraries are compared with the raw C SQLite API, used as efficiently as p
 
 - **Insert records** (high-level, [source](https://github.com/groue/GRDB.swift/blob/master/GRDB%20Tests/Performance/InsertRecordTests.swift))
     
-    This tests inserts 20000 records with the persistence method provided by GRDB's Record class.
+    This tests inserts 20000 records with the persistence method provided by GRDB's [Record](https://github.com/groue/GRDB.swift#record) class.
