@@ -12,7 +12,7 @@ Swift libraries are compared with the raw C SQLite API, used as efficiently as p
 |:----------------------------- | ----------:| --------:| --------:| ------------:| ---------:|
 | Fetch values by column index  |     *0.03* | **0.04** |     0.06 |         0.38 |         ¹ |
 | Fetch values by column name   |          ¹ |     0.60 | **0.35** |         0.99 |         ¹ |
-| Fetch records                 |     *0.05* |     0.54 | **0.46** |         1.02 |      0.42 |
+| Fetch records                 |     *0.05* | **0.54** | **0.46** |         1.02 |  **0.42** |
 | Insert values by column index |     *0.02* |     0.30 | **0.08** |     **0.08** |         ¹ |
 | Insert values by column name  |          ¹ |     0.79 | **0.30** |         1.60 |         ¹ |
 | Insert records                |          ¹ |        ¹ | **0.26** |            ¹ |      0.40 |
