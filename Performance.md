@@ -2,7 +2,7 @@
 
 Below are performance benchmarks that compare GRDB with [FMDB](https://github.com/ccgus/fmdb), [SQLite.swift](https://github.com/stephencelis/SQLite.swift), Core Data, and the raw use of the C SQLite API from Swift.
 
-Tests were run on a MacBook Air, by running the GRDBOSXPerformanceTests scheme of the GRDB.xcworkspace (you can run those tests yourself).
+Tests were run on a iMac (27-inch, Late 2013), by running the GRDBOSXPerformanceTests scheme of the GRDB.xcworkspace (you can run those tests yourself).
 
 All tests use the default settings of each library. For each library, we test both their low-level API (aiming at the best performance) and high-level API (the one that library users are most likely to use).
 
@@ -10,12 +10,12 @@ Swift libraries are compared with the raw C SQLite API, used as efficiently as p
 
 | Task                          | Raw SQLite |     FMDB |      GRDB| SQLite.swift | Core Data |
 |:----------------------------- | ----------:| --------:| --------:| ------------:| ---------:|
-| Fetch values by column index  |     *0.05* | **0.07** |     0.09 |         0.54 |         ¹ |
-| Fetch values by column name   |          ¹ |     1.30 | **0.48** |         1.49 |         ¹ |
-| Fetch records                 |     *0.08* |     0.97 | **0.62** |         1.53 |      0.72 |
-| Insert values by column index |     *0.03* |     0.58 | **0.14** |     **0.15** |         ¹ |
-| Insert values by column name  |          ¹ |     1.70 | **0.45** |         2.31 |         ¹ |
-| Insert records                |          ¹ |        ¹ | **0.40** |            ¹ |      0.65 |
+| Fetch values by column index  |     *0.03* | **0.04** |     0.06 |         0.38 |         ¹ |
+| Fetch values by column name   |          ¹ |     0.60 | **0.35** |         0.99 |         ¹ |
+| Fetch records                 |     *0.05* |     0.54 | **0.46** |         1.02 |      0.42 |
+| Insert values by column index |     *0.02* |     0.30 | **0.08** |     **0.08** |         ¹ |
+| Insert values by column name  |          ¹ |     0.79 | **0.30** |         1.60 |         ¹ |
+| Insert records                |          ¹ |        ¹ | **0.26** |            ¹ |      0.40 |
 
 ¹ not applicable
 
