@@ -34,7 +34,7 @@ Swift libraries are compared with the raw C SQLite API, used as efficiently as p
         
         It uses FMDB's `-[FMResultSet longForColumnIndex:]`, GRDB's `Row.value(atIndex:)`, and the low-level SQL API of SQLite.swift.
     
-    - **Insert values by column index** (low-level, [source](https://github.com/groue/GRDB.swift/blob/master/GRDB%20Tests/Performance/InsertPositionalValuesTests.swift))
+    - **Insert values by column index** ([source](https://github.com/groue/GRDB.swift/blob/master/GRDB%20Tests/Performance/InsertPositionalValuesTests.swift))
         
         This test inserts 20000 rows of 10 ints, by setting query arguments given their position.
         
@@ -42,13 +42,13 @@ Swift libraries are compared with the raw C SQLite API, used as efficiently as p
 
 - **High-level API tests**:
 
-    - **Fetch values by column name** (high-level, [source](https://github.com/groue/GRDB.swift/blob/master/GRDB%20Tests/Performance/FetchNamedValuesTests.swift))
+    - **Fetch values by column name** ([source](https://github.com/groue/GRDB.swift/blob/master/GRDB%20Tests/Performance/FetchNamedValuesTests.swift))
         
         This test fetches 100000 rows of 10 ints and extracts each int given its column name.
         
         It uses FMDB's `-[FMResultSet longForColumn:]`, GRDB's `Row.value(named:)`, and the high-level query builder of SQLite.swift.
     
-    - **Insert values by column name** (high-level, [source](https://github.com/groue/GRDB.swift/blob/master/GRDB%20Tests/Performance/InsertNamedValuesTests.swift))
+    - **Insert values by column name** ([source](https://github.com/groue/GRDB.swift/blob/master/GRDB%20Tests/Performance/InsertNamedValuesTests.swift))
         
         This test inserts 20000 rows of 10 ints, by setting query arguments given their argument name.
         
@@ -56,12 +56,12 @@ Swift libraries are compared with the raw C SQLite API, used as efficiently as p
 
 - **Record tests**:
 
-    - **Fetch records** (high-level [source](https://github.com/groue/GRDB.swift/blob/master/GRDB%20Tests/Performance/FetchRecordTests.swift))
+    - **Fetch records** ([source](https://github.com/groue/GRDB.swift/blob/master/GRDB%20Tests/Performance/FetchRecordTests.swift))
         
         This test fetches an array of 100000 record objects initiated from rows of 10 ints.
         
         It builds records from FMDB's `-[FMResultSet resultDictionary]`, GRDB's built-in [Record](https://github.com/groue/GRDB.swift#record) class, and the values returned by the high-level query builder of SQLite.swift.
     
-    - **Insert records** (high-level, [source](https://github.com/groue/GRDB.swift/blob/master/GRDB%20Tests/Performance/InsertRecordTests.swift))
+    - **Insert records** ([source](https://github.com/groue/GRDB.swift/blob/master/GRDB%20Tests/Performance/InsertRecordTests.swift))
         
         This tests inserts 20000 records with the persistence method provided by GRDB's [Record](https://github.com/groue/GRDB.swift#record) class.
