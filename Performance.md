@@ -1,6 +1,6 @@
-# GRDB Performance
+# Comparing the Performances of Swift SQLite libraries
 
-Below are performance benchmarks that compare GRDB with [FMDB](https://github.com/ccgus/fmdb), [SQLite.swift](https://github.com/stephencelis/SQLite.swift), Core Data, and the raw use of the C SQLite API from Swift.
+Below are performance benchmarks for [GRDB](https://github.com/groue/GRDB.swift), [FMDB](https://github.com/ccgus/fmdb), and [SQLite.swift](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, and the raw use of the SQLite C API from Swift.
 
 Tests were run on a iMac (27-inch, Late 2013), by running the GRDBOSXPerformanceTests scheme of the GRDB.xcworkspace (you can run those tests yourself).
 
@@ -8,11 +8,11 @@ All tests use the default settings of each library. For each library, we test:
 
 - The low-level API (aiming at the best performance)
 - The high-level API (the one that library users are most likely to use)
-- Converting "Records" (custom objects) to and from database rows, using the high-level API
+- Converting "Records" (custom model objects) to and from database rows, using the high-level API
 
-Swift libraries are compared with the raw C SQLite API, used as efficiently as possible, without any error checking.
+As a bottom line, the raw SQLite C API is used as efficiently as possible, without any error checking.
 
-| Task                          | Raw SQLite |     FMDB |      GRDB| SQLite.swift | Core Data |
+|                               | Raw SQLite |     FMDB |      GRDB| SQLite.swift | Core Data |
 |:----------------------------- | ----------:| --------:| --------:| ------------:| ---------:|
 | **Low-level API**             |            |          |          |              |           |
 | Fetch values by column index  |     *0.03* | **0.04** |     0.06 |         0.38 |         ¹ |
