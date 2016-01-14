@@ -25,6 +25,7 @@ As a bottom line, the raw SQLite C API is used as efficiently as possible, witho
 | Insert records                |          ¹ |        ¹ | **0.20** ² |            ¹ |    0.40 ² |
 
 ¹ Not applicable
+
 ² Records provide change tracking.
 
 - **Low-level API tests**:
