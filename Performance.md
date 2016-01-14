@@ -19,10 +19,10 @@ As a bottom line, the raw SQLite C API is used as efficiently as possible, witho
 | Insert values by column index |     *0.02* |     0.30 | **0.08** |     **0.08** |         ¹ |
 | **High-level API**            |            |          |          |              |           |
 | Fetch values by column name   |          ¹ |     0.60 | **0.20** |         0.99 |         ¹ |
-| Insert values by column name  |          ¹ |     0.79 | **0.30** |         1.60 |         ¹ |
+| Insert values by column name  |          ¹ |     0.79 | **0.12** |         1.58 |         ¹ |
 | **Record**                    |            |          |          |              |           |
 | Fetch records                 |     *0.05* |     0.54 | **0.30** |         1.02 |      0.42 |
-| Insert records                |          ¹ |        ¹ | **0.21** |            ¹ |      0.40 |
+| Insert records                |          ¹ |        ¹ | **0.20** |            ¹ |      0.40 |
 
 ¹ not applicable
 
