@@ -12,19 +12,20 @@ All tests use the default settings of each library. For each library, we test:
 
 As a bottom line, the raw SQLite C API is used as efficiently as possible, without any error checking.
 
-|                               | Raw SQLite |     FMDB |      GRDB| SQLite.swift | Core Data |
-|:----------------------------- | ----------:| --------:| --------:| ------------:| ---------:|
-| **Low-level API**             |            |          |          |              |           |
-| Fetch values by column index  |     *0.03* | **0.04** |     0.06 |         0.38 |         ¹ |
-| Insert values by column index |     *0.02* |     0.30 | **0.08** |     **0.08** |         ¹ |
-| **High-level API**            |            |          |          |              |           |
-| Fetch values by column name   |          ¹ |     0.60 | **0.20** |         0.99 |         ¹ |
-| Insert values by column name  |          ¹ |     0.79 | **0.12** |         1.58 |         ¹ |
-| **Record**                    |            |          |          |              |           |
-| Fetch records                 |     *0.05* |     0.54 | **0.30** |         1.02 |      0.42 |
-| Insert records                |          ¹ |        ¹ | **0.20** |            ¹ |      0.40 |
+|                               | Raw SQLite |     FMDB |       GRDB| SQLite.swift | Core Data |
+|:----------------------------- | ----------:| --------:| ---------:| ------------:| ---------:|
+| **Low-level API**             |            |          |           |              |           |
+| Fetch values by column index  |     *0.03* | **0.04** |      0.06 |         0.38 |         ¹ |
+| Insert values by column index |     *0.02* |     0.30 |  **0.08** |     **0.08** |         ¹ |
+| **High-level API**            |            |          |           |              |           |
+| Fetch values by column name   |          ¹ |     0.60 |  **0.20** |         0.99 |         ¹ |
+| Insert values by column name  |          ¹ |     0.79 |  **0.12** |         1.58 |         ¹ |
+| **Record**                    |            |          |           |              |           |
+| Fetch records                 |     *0.05* |     0.54 | **0.30**² |         1.02 |     0.42² |
+| Insert records                |          ¹ |        ¹ | **0.20**² |            ¹ |     0.40² |
 
-¹ not applicable
+¹ Not applicable
+² Records provide change tracking.
 
 - **Low-level API tests**:
 
