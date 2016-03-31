@@ -1,6 +1,6 @@
 # Comparing the Performances of Swift SQLite libraries
 
-Below are performance benchmarks for [GRDB v0.51.1](https://github.com/groue/GRDB.swift), [FMDB v2.6.2](https://github.com/ccgus/fmdb), and [SQLite.swift v0.9.2](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm v0.98.5](https://realm.io) and the raw use of the SQLite C API from Swift.
+Below are performance benchmarks for [GRDB v0.54.2](https://github.com/groue/GRDB.swift), [FMDB v2.6.2](https://github.com/ccgus/fmdb), and [SQLite.swift v0.9.2](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm v0.98.5](https://realm.io) and the raw use of the SQLite C API from Swift.
 
 Tests were run on a iMac (27-inch, Late 2013), by running the GRDBOSXPerformanceTests scheme of the GRDB.xcworkspace (you can [run those tests](https://github.com/groue/GRDB.swift/tree/master/Tests/Performance) yourself).
 
@@ -19,10 +19,10 @@ As a bottom line, the raw SQLite C API is used as efficiently as possible, witho
 | Insert values by column index |     *0.02* |     0.31 |   **0.07** |     **0.08** |          ¹ |     ¹ |
 | **High-level API**            |            |          |            |              |            |       |
 | Fetch values by column name   |          ¹ |     0.61 |   **0.26** |         0.91 |          ¹ |     ¹ |
-| Insert values by column name  |          ¹ |     0.67 |   **0.16** |         1.46 |          ¹ |     ¹ |
+| Insert values by column name  |          ¹ |     0.64 |   **0.16** |         1.46 |          ¹ |     ¹ |
 | **Record**                    |            |          |            |              |            |       |
 | Fetch records                 |     *0.05* |     0.50 | **0.36** ² |         0.92 |     0.41 ² |  0.11 |
-| Insert records                |          ¹ |        ¹ | **0.15** ² |            ¹ |     0.40 ² |  0.54 |
+| Insert records                |          ¹ |        ¹ | **0.15** ² |            ¹ |     0.40 ² |  0.34 |
 
 ¹ Not applicable
 
