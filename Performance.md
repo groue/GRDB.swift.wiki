@@ -1,6 +1,6 @@
 # Comparing the Performances of Swift SQLite libraries
 
-Below are performance benchmarks for [GRDB v0.54.2](https://github.com/groue/GRDB.swift), [FMDB v2.6.2](https://github.com/ccgus/fmdb), and [SQLite.swift v0.9.2](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm v0.98.5](https://realm.io) and the raw use of the SQLite C API from Swift.
+Below are performance benchmarks for [GRDB v0.59.1](https://github.com/groue/GRDB.swift), [FMDB v2.6.2](https://github.com/ccgus/fmdb), and [SQLite.swift v0.10.1](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm v0.99.1](https://realm.io) and the raw use of the SQLite C API from Swift.
 
 Tests were run on a iMac (27-inch, Late 2013), by running the GRDBOSXPerformanceTests scheme of the GRDB.xcworkspace (you can [run those tests](https://github.com/groue/GRDB.swift/tree/master/Tests/Performance) yourself).
 
@@ -15,14 +15,14 @@ As a bottom line, the raw SQLite C API is used as efficiently as possible, witho
 |                               | Raw SQLite |     FMDB |        GRDB| SQLite.swift |  Core Data | Realm |
 |:----------------------------- | ----------:| --------:| ----------:| ------------:| ----------:| -----:|
 | **Low-level API**             |            |          |            |              |            |       |
-| Fetch values by column index  |     *0.03* | **0.03** |       0.06 |         0.39 |          ¹ |     ¹ |
-| Insert values by column index |     *0.02* |     0.31 |   **0.07** |     **0.08** |          ¹ |     ¹ |
+| Fetch values by column index  |     *0.03* | **0.04** |       0.06 |         0.40 |          ¹ |     ¹ |
+| Insert values by column index |     *0.02* |     0.31 |   **0.08** |     **0.08** |          ¹ |     ¹ |
 | **High-level API**            |            |          |            |              |            |       |
-| Fetch values by column name   |          ¹ |     0.61 |   **0.26** |         0.91 |          ¹ |     ¹ |
-| Insert values by column name  |          ¹ |     0.64 |   **0.16** |         1.46 |          ¹ |     ¹ |
+| Fetch values by column name   |          ¹ |     0.58 |   **0.25** |         0.92 |          ¹ |     ¹ |
+| Insert values by column name  |          ¹ |     0.64 |   **0.16** |         1.48 |          ¹ |     ¹ |
 | **Record**                    |            |          |            |              |            |       |
-| Fetch records                 |     *0.05* |     0.50 | **0.36** ² |         0.92 |     0.41 ² |  0.11 |
-| Insert records                |          ¹ |        ¹ | **0.15** ² |            ¹ |     0.40 ² |  0.34 |
+| Fetch records                 |     *0.05* |     0.50 | **0.36** ² |         0.96 |     0.41 ² |  0.10 |
+| Insert records                |          ¹ |        ¹ | **0.15** ² |            ¹ |     0.40 ² |  0.44 |
 
 ¹ Not applicable
 
