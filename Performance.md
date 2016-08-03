@@ -1,6 +1,6 @@
 # Comparing the Performances of Swift SQLite libraries
 
-Below are performance benchmarks for [GRDB v0.77.0](https://github.com/groue/GRDB.swift), [FMDB v2.6.2](https://github.com/ccgus/fmdb), and [SQLite.swift v0.10.1](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm v1.0.2](https://realm.io) and the raw use of the SQLite C API from Swift.
+Below are performance benchmarks for [GRDB 0.77.0](https://github.com/groue/GRDB.swift), [FMDB 2.6.2](https://github.com/ccgus/fmdb), and [SQLite.swift 0.10.1](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm 1.0.2](https://realm.io) and the raw use of the SQLite C API from Swift.
 
 Tests were run on a iMac (27-inch, Late 2013), by running the GRDBOSXPerformanceTests scheme of the GRDB.xcworkspace. You can run those tests yourself (use the Release configuration to get accurate figures).
 
