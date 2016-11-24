@@ -1,8 +1,10 @@
 # Comparing the Performances of Swift SQLite libraries
 
-Below are performance benchmarks for [GRDB 0.89.1](https://github.com/groue/GRDB.swift), [FMDB 2.6.2](https://github.com/ccgus/fmdb), and [SQLite.swift 0.11.0](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm 2.0.2](https://realm.io) and the raw use of the SQLite C API from Swift.
+*Last updated November 24, 2016*
 
-Tests were run on a iMac (27-inch, Late 2013), by running the GRDBOSXPerformanceTests scheme of the GRDB.xcworkspace with Xcode 8.0.
+Below are performance benchmarks made on for [GRDB 0.90.1](https://github.com/groue/GRDB.swift), [FMDB 2.6.2](https://github.com/ccgus/fmdb), and [SQLite.swift 0.11.0](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm 2.1](https://realm.io) and the raw use of the SQLite C API from Swift.
+
+Tests were run on a MacBook Pro (15-inch, Late 2016), by running the GRDBOSXPerformanceTests scheme of the GRDB.xcworkspace with Xcode 8.1.
 
 You can run those tests yourself (checkout FMDB, SQLite.swift and Realm submodules, build Realm, and use the Release configuration to get accurate figures).
 
@@ -17,14 +19,14 @@ As a bottom line, the raw SQLite C API is used as efficiently as possible, witho
 |                                       | Raw SQLite |     FMDB |        GRDB| SQLite.swift |  Core Data | Realm |
 |:------------------------------------- | ----------:| --------:| ----------:| ------------:| ----------:| -----:|
 | **Column indexes**                    |            |          |            |              |            |       |
-| Fetch                                 |     *0.02* | **0.03** |       0.08 |         0.35 |          ¹ |     ¹ |
-| Insert                                |     *0.02* |     0.28 |   **0.07** |         0.09 |          ¹ |     ¹ |
+| Fetch                                 |     *0.03* | **0.03** |       0.09 |         0.43 |          ¹ |     ¹ |
+| Insert                                |     *0.02* |     0.34 |   **0.08** |         0.11 |          ¹ |     ¹ |
 | **Column names**                      |            |          |            |              |            |       |
-| Fetch                                 |          ¹ |     0.56 |   **0.13** |         0.52 |          ¹ |     ¹ |
-| Insert                                |          ¹ |     1.19 |   **0.11** |         1.50 |          ¹ |     ¹ |
+| Fetch                                 |          ¹ |     0.74 |   **0.15** |         0.65 |          ¹ |     ¹ |
+| Insert                                |          ¹ |     1.44 |   **0.13** |         1.87 |          ¹ |     ¹ |
 | **Records**                           |            |          |            |              |            |       |
-| Fetch                                 |     *0.05* |     3.75 | **0.23** ² |         0.55 |     0.43 ² |  0.10 |
-| Insert                                |          ¹ |        ¹ | **0.16** ² |            ¹ |     0.37 ² |  0.70 |
+| Fetch                                 |     *0.05* |     4.78 | **0.28** ² |         0.68 |     0.53 ² |  0.13 |
+| Insert                                |          ¹ |        ¹ | **0.20** ² |            ¹ |     0.39 ² |  0.36 |
 
 ¹ Not applicable
 
