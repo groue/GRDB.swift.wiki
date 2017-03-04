@@ -4,7 +4,7 @@
 
 Below are performance benchmarks made on for [GRDB 0.102.0](https://github.com/groue/GRDB.swift), [FMDB 2.6.2](https://github.com/ccgus/fmdb), and [SQLite.swift 0.11.2](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm 2.4.3](https://realm.io) and the raw use of the SQLite C API from Swift.
 
-Tests were run on a MacBook Pro (15-inch, Late 2016), by running the GRDBOSXPerformanceTests scheme of the GRDB.xcworkspace with Xcode 8.1.
+Tests were run on a MacBook Pro (15-inch, Late 2016), by running the GRDBOSXPerformanceTests scheme of the GRDB.xcworkspace with Xcode 8.2.1.
 
 You can run those tests yourself (checkout FMDB, SQLite.swift and Realm submodules, build Realm, and use the Release configuration to get accurate figures).
 
