@@ -1,6 +1,6 @@
 # Comparing the Performances of Swift SQLite libraries
 
-*Last updated Septembre 16, 2017*
+*Last updated September 16, 2017*
     
 Below are performance benchmarks made on for [GRDB 2.0](https://github.com/groue/GRDB.swift), [FMDB 2.7.2](https://github.com/ccgus/fmdb), and [SQLite.swift 0.11.4](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm 2.10](https://realm.io) and the raw use of the SQLite C API from Swift.
 
