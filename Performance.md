@@ -1,36 +1,38 @@
 # Comparing the Performances of Swift SQLite libraries
 
-*Last updated May 5, 2017*
+*Last updated Septembre 16, 2017*
+    
+Below are performance benchmarks made on for [GRDB 2.0](https://github.com/groue/GRDB.swift), [FMDB 2.7.2](https://github.com/ccgus/fmdb), and [SQLite.swift 0.11.4](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm 2.10](https://realm.io) and the raw use of the SQLite C API from Swift.
 
-Below are performance benchmarks made on for [GRDB 0.107.0](https://github.com/groue/GRDB.swift), [FMDB 2.6.2](https://github.com/ccgus/fmdb), and [SQLite.swift 0.11.2](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm 2.4.3](https://realm.io) and the raw use of the SQLite C API from Swift.
+Tests were run on a MacBook Pro (15-inch, Late 2016), by running the GRDBOSXPerformanceComparisonTests scheme of the GRDB.xcworkspace with Xcode 9.0.
 
-Tests were run on a MacBook Pro (15-inch, Late 2016), by running the GRDBOSXPerformanceTests scheme of the GRDB.xcworkspace with Xcode 8.2.1.
-
-You can run those tests yourself (checkout FMDB, SQLite.swift and Realm submodules, build Realm, and use the Release configuration to get accurate figures).
+You can run those tests yourself: checkout GRDB, and run `make test_performance`.
 
 All tests use the default settings of each library. For each library, we:
 
 - Build and consume database rows with raw SQL and column indexes (aiming at the best performance)
 - Build and consume database rows with column names (sacrificing performance for maintainability)
-- Build and consume "Records" (custom model objects) to and from database rows (aiming at the shortest code from database to records)
+- Build and consume records values to and from database rows (aiming at the shortest code from database to records)
+- Build and consume records values to and from database rows, with [change tracking](https://github.com/groue/GRDB.swift#changes-tracking) (records know if they have unsaved changes)
 
 As a bottom line, the raw SQLite C API is used as efficiently as possible, without any error checking.
 
-|                    | Raw SQLite |     FMDB |        GRDB| SQLite.swift |  Core Data | Realm |
-|:------------------ | ----------:| --------:| ----------:| ------------:| ----------:| -----:|
-| **Column indexes** |            |          |            |              |            |       |
-| Fetch              |     *0.03* | **0.04** |       0.08 |         0.42 |          ¹ |     ¹ |
-| Insert             |     *0.02* |     0.31 |   **0.08** |         0.12 |          ¹ |     ¹ |
-| **Column names**   |            |          |            |              |            |       |
-| Fetch              |          ¹ |     0.67 |   **0.12** |         0.61 |          ¹ |     ¹ |
-| Insert             |          ¹ |     0.93 |   **0.12** |         1.31 |          ¹ |     ¹ |
-| **Records**        |            |          |            |              |            |       |
-| Fetch              |     *0.05* |     2.55 | **0.25** ² |         0.61 |     0.51 ² |  0.12 |
-| Insert             |          ¹ |        ¹ | **0.17** ² |            ¹ |     0.41 ² |  0.39 |
+|                    | Raw SQLite |     FMDB |      GRDB| SQLite.swift |  Core Data | Realm |
+|:------------------ | ----------:| --------:| --------:| ------------:| ----------:| -----:|
+| **Column indexes** |            |          |          |              |            |       |
+| Fetch              |     *0.03* | **0.04** | **0.04** |         0.46 |          ¹ |     ¹ |
+| Insert             |     *0.02* |     0.24 | **0.08** |         0.12 |          ¹ |     ¹ |
+| **Column names**   |            |          |          |              |            |       |
+| Fetch              |          ¹ |     0.75 | **0.11** |         0.66 |          ¹ |     ¹ |
+| Insert             |          ¹ |     0.95 | **0.12** |         1.07 |          ¹ |     ¹ |
+| **Records**        |            |          |          |              |            |       |
+| Fetch              |     *0.03* |     3.05 | **0.13** |         0.67 |          ¹ |     ¹ |
+| Insert             |          ¹ |        ¹ | **0.20** |            ¹ |          ¹ |     ¹ |
+| **Records with change tracking** | |       |          |              |            |       |
+| Fetch              |          ¹ |        ¹ | **0.25** |            ¹ |       0.52 |  0.11 |
+| Insert             |          ¹ |        ¹ | **0.23** |            ¹ |       0.40 |  0.42 |
 
 ¹ Not applicable
-
-² Records provide [change tracking](https://github.com/groue/GRDB.swift#changes-tracking).
 
 - **Column indexes**:
 
@@ -62,12 +64,24 @@ As a bottom line, the raw SQLite C API is used as efficiently as possible, witho
 
 - **Records**:
 
-    - **Fetch** ([source](https://github.com/groue/GRDB.swift/blob/master/Tests/Performance/FetchRecordTests.swift))
+    - **Fetch** ([source](https://github.com/groue/GRDB.swift/blob/master/Tests/Performance/FetchRecordStructTests.swift))
         
         This test fetches an array of 100000 record objects initiated from rows of 10 ints.
         
-        It builds records from FMDB's `-[FMResultSet resultDictionary]`, GRDB's built-in [Record](https://github.com/groue/GRDB.swift#record-class) class, and the values returned by the high-level query builder of SQLite.swift.
+        It builds records from FMDB's `-[FMResultSet resultDictionary]`, GRDB's built-in [RowConvertible](https://github.com/groue/GRDB.swift#rowconvertible-protocol) protocol, and the values returned by the high-level query builder of SQLite.swift.
     
-    - **Insert** ([source](https://github.com/groue/GRDB.swift/blob/master/Tests/Performance/InsertRecordTests.swift))
+    - **Insert** ([source](https://github.com/groue/GRDB.swift/blob/master/Tests/Performance/InsertRecordStructTests.swift))
+        
+        This tests inserts 20000 records with the persistence method provided by GRDB's [Persistable](https://github.com/groue/GRDB.swift#persistable-protocol) protocol.
+
+- **Records with change tracking**:
+
+    - **Fetch** ([source](https://github.com/groue/GRDB.swift/blob/master/Tests/Performance/FetchRecordClassTests.swift))
+        
+        This test fetches an array of 100000 record objects initiated from rows of 10 ints.
+        
+        It builds records from FMDB's `-[FMResultSet resultDictionary]`, GRDB's built-in [Record](https://github.com/groue/GRDB.swift#record-class) class.
+    
+    - **Insert** ([source](https://github.com/groue/GRDB.swift/blob/master/Tests/Performance/InsertRecordClassTests.swift))
         
         This tests inserts 20000 records with the persistence method provided by GRDB's [Record](https://github.com/groue/GRDB.swift#record-class) class.
