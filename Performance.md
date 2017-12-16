@@ -4,9 +4,11 @@
 
 Below are performance benchmarks made on for [GRDB 2.4.0](https://github.com/groue/GRDB.swift), [FMDB 2.7.4](https://github.com/ccgus/fmdb), and [SQLite.swift 0.11.4](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm 3.0.2](https://realm.io) and the raw use of the SQLite C API from Swift.
 
-Tests were run on a MacBook Pro (15-inch, Late 2016), by running the GRDBOSXPerformanceComparisonTests scheme of the GRDB.xcworkspace with Xcode 9.0.
+Tests were run on a MacBook Pro (15-inch, Late 2016), with Xcode 9.2, by running the following command:
 
-You can run those tests yourself: install Xcode 9.2, checkout GRDB, and run `make test_performance`.
+```sh
+make test_performance | Tests/parsePerformanceTests.rb | Tests/generatePerformanceReport.rb
+```
 
 All tests use the default settings of each library. For each library, we:
 
@@ -85,11 +87,3 @@ As a bottom line, the raw SQLite C API is used as efficiently as possible, witho
     - **Insert** ([source](https://github.com/groue/GRDB.swift/blob/master/Tests/Performance/InsertRecordClassTests.swift))
         
         This tests inserts 20000 records with the persistence method provided by GRDB's [Record](https://github.com/groue/GRDB.swift#record-class) class.
-
----
-
-This file was generated with the following command:
-
-```sh
-make test_performance | Tests/parsePerformanceTests.rb | Tests/generatePerformanceReport.rb
-```
