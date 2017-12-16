@@ -85,3 +85,11 @@ As a bottom line, the raw SQLite C API is used as efficiently as possible, witho
     - **Insert** ([source](https://github.com/groue/GRDB.swift/blob/master/Tests/Performance/InsertRecordClassTests.swift))
         
         This tests inserts 20000 records with the persistence method provided by GRDB's [Record](https://github.com/groue/GRDB.swift#record-class) class.
+
+---
+
+This file was generated with the following command:
+
+```sh
+make test_performance | Tests/parsePerformanceTests.rb | Tests/generatePerformanceReport.rb
+```
