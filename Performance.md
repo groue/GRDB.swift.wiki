@@ -1,8 +1,8 @@
 # Comparing the Performances of Swift SQLite libraries
 
-*Last updated December 16, 2017*
+*Last updated January 6, 2018*
 
-Below are performance benchmarks made on for [GRDB 2.4.1](https://github.com/groue/GRDB.swift), [FMDB 2.7.4](https://github.com/ccgus/fmdb), and [SQLite.swift 0.11.4](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm 3.0.2](https://realm.io) and the raw use of the SQLite C API from Swift.
+Below are performance benchmarks made on for [GRDB 2.4.2](https://github.com/groue/GRDB.swift), [FMDB 2.7.4](https://github.com/ccgus/fmdb), and [SQLite.swift 0.11.4](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm 3.0.2](https://realm.io) and the raw use of the SQLite C API from Swift.
 
 This report was generated on a MacBook Pro (15-inch, Late 2016), with Xcode 9.2, by running the following command:
 
@@ -19,20 +19,20 @@ All tests use the default settings of each library. For each library, we:
 
 As a bottom line, the raw SQLite C API is used as efficiently as possible, without any error checking.
 
-|                    | Raw SQLite |     FMDB |      GRDB| SQLite.swift |  Core Data | Realm |
-|:------------------ | ----------:| --------:| --------:| ------------:| ----------:| -----:|
-| **Column indexes** |            |          |          |              |            |       |
-| Fetch              | *0.029* | **0.04** | **0.042** | 0.503 | ¹ | ¹ |
-| Insert             | *0.023* | 0.245 | **0.086** | 0.107 | ¹ | ¹ |
-| **Column names**   |            |          |          |              |            |       |
-| Fetch              |          ¹ | 0.727 | **0.11** | 0.981 | ¹ | ¹ |
-| Insert             |          ¹ | 0.974 | **0.134** | 1.088 | ¹ | ¹ |
-| **Records**        |            |          |          |              |            |       |
-| Fetch              | *0.041* | 3.436 | **0.153** | 0.991 | ¹ | ¹ |
-| Insert             |          ¹ |        ¹ | **0.224** | ¹ | ¹ | ¹ |
-| **Records with change tracking** | |       |          |              |            |       |
-| Fetch              |          ¹ |        ¹ | **0.313** | ¹ | 0.542 | 0.145 |
-| Insert             |          ¹ |        ¹ | **0.233** | ¹ | 0.424 | 0.486 |
+|                                  | GRDB | Raw SQLite | FMDB | SQLite.swift | Core Data | Realm |
+|:-------------------------------- | ----:| ----------:| ----:| ------------:| ---------:| -----:|
+| **Column indexes**               |      |            |      |              |           |       |
+| Fetch                            | 0.04 | 0.03 | 0.04 | 0.45 | ¹ | ¹ |
+| Insert                           | 0.08 | 0.02 | 0.23 | 0.10 | ¹ | ¹ |
+| **Column names**                 |      |            |      |              |           |       |
+| Fetch                            | 0.11 | ¹ | 0.70 | 0.90 | ¹ | ¹ |
+| Insert                           | 0.12 | ¹ | 0.87 | 1.04 | ¹ | ¹ |
+| **Records**                      |      |            |      |              |           |       |
+| Fetch                            | 0.13 | 0.03 | 2.88 | 0.91 | ¹ | ¹ |
+| Insert                           | 0.22 | ¹ | ¹ | ¹ | ¹ | ¹ |
+| **Records with change tracking** |      |            |      |              |           |       |
+| Fetch                            | 0.24 | ¹ | ¹ | ¹ | 0.51 | 0.13 |
+| Insert                           | 0.23 | ¹ | ¹ | ¹ | 0.39 | 0.43 |
 
 ¹ Not applicable
 
