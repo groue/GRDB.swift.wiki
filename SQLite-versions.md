@@ -3,7 +3,7 @@ This wiki page lists SQLite versions and compile options for various Apple SDK.
 To access this information on your own device or simulator, run:
 
 ```swift
-let sqliteVersion = String(cString:  sqlite3_libversion()!)
+let sqliteVersion = String(cString: sqlite3_libversion()!)
 let sqliteCompileOptions = DatabaseQueue().inDatabase {
     try! String.fetchAll($0, "PRAGMA COMPILE_OPTIONS").sorted()
 }
