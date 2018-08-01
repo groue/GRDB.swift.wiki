@@ -9,7 +9,7 @@ let sqliteCompileOptions = DatabaseQueue().inDatabase {
 }
 ```
 
-- [macOS 10.13.5][#macos-10135]
+- [macOS 10.13.5](#macos-10135)
 - [iOS 11.4](#ios-114)
 - [iOS 10.3.1](#ios-1031)
 - [iOS 10.2](#ios-102)
