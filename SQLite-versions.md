@@ -7,6 +7,8 @@ let sqliteVersion = String(cString: sqlite3_libversion()!)
 let sqliteCompileOptions = DatabaseQueue().inDatabase {
     try! String.fetchAll($0, "PRAGMA COMPILE_OPTIONS").sorted()
 }
+print("SQLite Version:", sqliteVersion)
+print("SQLite Compile Options:", sqliteCompileOptions)
 ```
 
 - [macOS 10.13.5](#macos-10135)
