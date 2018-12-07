@@ -1,10 +1,10 @@
 # Comparing the Performances of Swift SQLite libraries
 
-*Last updated February 25, 2018*
+*Last updated December 7, 2018*
 
-Below are performance benchmarks made on for [GRDB 2.9.0](https://github.com/groue/GRDB.swift), [FMDB 2.7.4](https://github.com/ccgus/fmdb), and [SQLite.swift 0.11.4](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm 3.0.2](https://realm.io) and the raw use of the SQLite C API from Swift.
+Below are performance benchmarks made on for [GRDB 3.6.0](https://github.com/groue/GRDB.swift), [FMDB 2.7.0](https://github.com/ccgus/fmdb), and [SQLite.swift 0.11.5](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm 3.12.0](https://realm.io) and the raw use of the SQLite C API from Swift.
 
-This report was generated on a MacBook Pro (15-inch, Late 2016), with Xcode 9.2, by running the following command:
+This report was generated on a MacBook Pro (15-inch, Late 2016), with Xcode 9.4.1, by running the following command:
 
 ```sh
 make test_performance | Tests/parsePerformanceTests.rb | Tests/generatePerformanceReport.rb
@@ -15,24 +15,28 @@ All tests use the default settings of each library. For each library, we:
 - Build and consume database rows with raw SQL and column indexes (aiming at the best performance)
 - Build and consume database rows with column names (sacrificing performance for maintainability)
 - Build and consume records values to and from database rows (aiming at the shortest code from database to records)
-- Build and consume records values to and from database rows, with [change tracking](https://github.com/groue/GRDB.swift#changes-tracking) (records know if they have unsaved changes)
+- Build and consume records values to and from database rows, with help from the Codable standard protocol
+- Build and consume records values to and from database rows, with [change tracking](https://github.com/groue/GRDB.swift/blob/master/README.md#record-comparison) (records know if they have unsaved changes)
 
 As a bottom line, the raw SQLite C API is used as efficiently as possible, without any error checking.
 
 |                                  | GRDB | Raw SQLite | FMDB | SQLite.swift | Core Data | Realm |
 |:-------------------------------- | ----:| ----------:| ----:| ------------:| ---------:| -----:|
 | **Column indexes**               |      |            |      |              |           |       |
-| Fetch                            | 0.04 | 0.03 | 0.04 | 0.47 | ¹ | ¹ |
-| Insert                           | 0.09 | 0.02 | 0.23 | 0.10 | ¹ | ¹ |
+| Fetch                            | 0.07 | 0.04 | 0.05 | 0.51 | ¹ | ¹ |
+| Insert                           | 0.12 | 0.03 | 0.24 | 0.16 | ¹ | ¹ |
 | **Column names**                 |      |            |      |              |           |       |
-| Fetch                            | 0.10 | ¹ | 0.77 | 1.00 | ¹ | ¹ |
-| Insert                           | 0.12 | ¹ | 0.92 | 1.04 | ¹ | ¹ |
+| Fetch                            | 0.11 | ¹ | 0.19 | 0.82 | ¹ | ¹ |
+| Insert                           | 0.14 | ¹ | 1.09 | 1.04 | ¹ | ¹ |
 | **Records**                      |      |            |      |              |           |       |
-| Fetch                            | 0.13 | 0.04 | 2.97 | 0.95 | ¹ | ¹ |
-| Insert                           | 0.20 | ¹ | ¹ | ¹ | ¹ | ¹ |
+| Fetch                            | 0.12 | 0.05 | 2.60 | 0.75 | ¹ | ¹ |
+| Insert                           | 0.22 | ¹ | ¹ | ¹ | ¹ | ¹ |
+| **Codable Records**              |      |            |      |              |           |       |
+| Fetch                            | 0.24 | ¹ | ¹ | ¹ | ¹ | ¹ |
+| Insert                           | 0.25 | ¹ | ¹ | ¹ | ¹ | ¹ |
 | **Records with change tracking** |      |            |      |              |           |       |
-| Fetch                            | 0.26 | ¹ | ¹ | ¹ | 0.54 | 0.13 |
-| Insert                           | 0.23 | ¹ | ¹ | ¹ | 0.46 | 0.50 |
+| Fetch                            | 0.26 | ¹ | ¹ | ¹ | 0.27 | 0.12 |
+| Insert                           | 0.27 | ¹ | ¹ | ¹ | 0.42 | 0.58 |
 
 ¹ Not applicable
 
@@ -70,11 +74,23 @@ As a bottom line, the raw SQLite C API is used as efficiently as possible, witho
         
         This test fetches an array of 100000 record objects initiated from rows of 10 ints.
         
-        It builds records from FMDB's `-[FMResultSet resultDictionary]`, GRDB's built-in [RowConvertible](https://github.com/groue/GRDB.swift#rowconvertible-protocol) protocol, and the values returned by the high-level query builder of SQLite.swift.
+        It builds records from FMDB's `-[FMResultSet resultDictionary]`, GRDB's built-in [FetchableRecord](https://github.com/groue/GRDB.swift/blob/master/README.md#fetchablerecord-protocol) protocol, and the values returned by the high-level query builder of SQLite.swift.
     
     - **Insert** ([source](https://github.com/groue/GRDB.swift/blob/master/Tests/Performance/InsertRecordStructTests.swift))
         
-        This tests inserts 20000 records with the persistence method provided by GRDB's [Persistable](https://github.com/groue/GRDB.swift#persistable-protocol) protocol.
+        This tests inserts 20000 records with the persistence method provided by GRDB's [PersistableRecord](https://github.com/groue/GRDB.swift/blob/master/README.md#persistablerecord-protocol) protocol.
+
+- **Codable Records**:
+
+    - **Fetch** ([source](https://github.com/groue/GRDB.swift/blob/master/Tests/Performance/FetchRecordCodableTests.swift))
+        
+        This test fetches an array of 100000 record objects initiated from rows of 10 ints.
+        
+        It builds records from GRDB's built-in support for the [Decodable standard protocols](https://github.com/groue/GRDB.swift/blob/master/README.md#codable-records).
+    
+    - **Insert** ([source](https://github.com/groue/GRDB.swift/blob/master/Tests/Performance/InsertRecordCodableTests.swift))
+        
+        This tests inserts 20000 records with the persistence method provided by GRDB's built-in support for the [Encodable standard protocols](https://github.com/groue/GRDB.swift/blob/master/README.md#codable-records).
 
 - **Records with change tracking**:
 
@@ -82,8 +98,8 @@ As a bottom line, the raw SQLite C API is used as efficiently as possible, witho
         
         This test fetches an array of 100000 record objects initiated from rows of 10 ints.
         
-        It builds records from FMDB's `-[FMResultSet resultDictionary]`, GRDB's built-in [Record](https://github.com/groue/GRDB.swift#record-class) class.
+        It builds records from FMDB's `-[FMResultSet resultDictionary]`, GRDB's built-in [Record](https://github.com/groue/GRDB.swift/blob/master/README.md#record-class) class.
     
     - **Insert** ([source](https://github.com/groue/GRDB.swift/blob/master/Tests/Performance/InsertRecordClassTests.swift))
         
-        This tests inserts 20000 records with the persistence method provided by GRDB's [Record](https://github.com/groue/GRDB.swift#record-class) class.
+        This tests inserts 20000 records with the persistence method provided by GRDB's [Record](https://github.com/groue/GRDB.swift/blob/master/README.md#record-class) class.
