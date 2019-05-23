@@ -1,10 +1,10 @@
 # Comparing the Performances of Swift SQLite libraries
 
-*Last updated December 7, 2018*
+*Last updated May 23, 2019*
 
-Below are performance benchmarks made on for [GRDB 3.6.0](https://github.com/groue/GRDB.swift), [FMDB 2.7.0](https://github.com/ccgus/fmdb), and [SQLite.swift 0.11.5](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm 3.12.0](https://realm.io) and the raw use of the SQLite C API from Swift.
+Below are performance benchmarks made on for [GRDB 4.0.0](https://github.com/groue/GRDB.swift), [FMDB 2.7.5](https://github.com/ccgus/fmdb), and [SQLite.swift 0.12.0](https://github.com/stephencelis/SQLite.swift). They are compared to Core Data, [Realm 3.15.0](https://realm.io) and the raw use of the SQLite C API from Swift.
 
-This report was generated on a MacBook Pro (15-inch, Late 2016), with Xcode 9.4.1, by running the following command:
+This report was generated on a MacBook Pro (15-inch, Late 2016), with Xcode 10.2.1, by running the following command:
 
 ```sh
 make test_performance | Tests/parsePerformanceTests.rb | Tests/generatePerformanceReport.rb
@@ -23,20 +23,20 @@ As a bottom line, the raw SQLite C API is used as efficiently as possible, witho
 |                                  | GRDB | Raw SQLite | FMDB | SQLite.swift | Core Data | Realm |
 |:-------------------------------- | ----:| ----------:| ----:| ------------:| ---------:| -----:|
 | **Column indexes**               |      |            |      |              |           |       |
-| Fetch                            | 0.07 | 0.04 | 0.05 | 0.51 | ¹ | ¹ |
-| Insert                           | 0.12 | 0.03 | 0.24 | 0.16 | ¹ | ¹ |
+| Fetch                            | 0.06 | 0.04 | 0.04 | 0.40 | ¹ | ¹ |
+| Insert                           | 0.10 | 0.03 | 0.19 | 0.10 | ¹ | ¹ |
 | **Column names**                 |      |            |      |              |           |       |
-| Fetch                            | 0.11 | ¹ | 0.19 | 0.82 | ¹ | ¹ |
-| Insert                           | 0.14 | ¹ | 1.09 | 1.04 | ¹ | ¹ |
+| Fetch                            | 0.12 | ¹ | 0.17 | 0.76 | ¹ | ¹ |
+| Insert                           | 0.13 | ¹ | 0.93 | 0.79 | ¹ | ¹ |
 | **Records**                      |      |            |      |              |           |       |
-| Fetch                            | 0.12 | 0.05 | 2.60 | 0.75 | ¹ | ¹ |
-| Insert                           | 0.22 | ¹ | ¹ | ¹ | ¹ | ¹ |
+| Fetch                            | 0.14 | 0.04 | 2.36 | 0.72 | ¹ | ¹ |
+| Insert                           | 0.27 | ¹ | ¹ | ¹ | ¹ | ¹ |
 | **Codable Records**              |      |            |      |              |           |       |
-| Fetch                            | 0.24 | ¹ | ¹ | ¹ | ¹ | ¹ |
-| Insert                           | 0.25 | ¹ | ¹ | ¹ | ¹ | ¹ |
+| Fetch                            | 0.25 | ¹ | ¹ | ¹ | ¹ | ¹ |
+| Insert                           | 0.24 | ¹ | ¹ | ¹ | ¹ | ¹ |
 | **Records with change tracking** |      |            |      |              |           |       |
-| Fetch                            | 0.26 | ¹ | ¹ | ¹ | 0.27 | 0.12 |
-| Insert                           | 0.27 | ¹ | ¹ | ¹ | 0.42 | 0.58 |
+| Fetch                            | 0.31 | ¹ | ¹ | ¹ | 0.29 | 0.12 |
+| Insert                           | 0.30 | ¹ | ¹ | ¹ | 0.35 | 0.60 |
 
 ¹ Not applicable
 
